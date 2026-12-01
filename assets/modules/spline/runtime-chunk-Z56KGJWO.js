@@ -1,0 +1,1 @@
+import{a as t}from"@portfolio/spline/runtime-chunk-HYGPFY6B.js";import{d as e}from"@portfolio/spline/runtime-chunk-HDCE5HG7.js";import{Uc as s}from"@portfolio/spline/runtime-chunk-KPOUV3HD.js";var r=class extends(e(s,t)){constructor(t,e,s){super(),this.super_Entity(t,e),this.context=s,this.objectHelper.update()}updateState(t,e){this.updateState_Entity(t,e)}};export{r as a};
