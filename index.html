@@ -11366,7 +11366,7 @@ a.contact-sheet__val:is(:hover, :focus-visible) {
 /* === Mobile-Only Final QA Polish (<= 767px, zero desktop impact) === */
 @media (max-width: 767px) {
   .navbar {
-    background: rgba(11, 11, 11, .78);
+    background: rgba(11, 11, 11, .82);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
   }
@@ -11377,25 +11377,38 @@ a.contact-sheet__val:is(:hover, :focus-visible) {
   }
   .case-flagship-links {
     position: relative;
-    z-index: 8;
+    z-index: 10;
     margin-bottom: 1.75rem;
   }
-  #work {
-    margin-top: 3rem !important;
+  #work[data-scroll],
+  #work.glass-carousel {
+    position: relative;
+    z-index: 2;
+    transform: none !important;
+    translate: none !important;
+    margin-top: 0 !important;
+  }
+  .section-footer .footer-base {
+    position: relative;
+    z-index: 6 !important;
   }
   .section-footer .footer-last {
     position: relative;
-    z-index: 4;
+    z-index: 6 !important;
   }
   .section-footer .t-shape {
-    opacity: .22 !important;
+    opacity: .14 !important;
     pointer-events: none !important;
-    z-index: 1 !important;
+    z-index: 0 !important;
   }
+  .section-footer [data-reveal-group] > *,
   .footer-cta .footer-resume-btn {
     opacity: 1 !important;
     visibility: visible !important;
     transform: none !important;
+    translate: none !important;
+  }
+  .footer-cta .footer-resume-btn {
     margin-left: 0;
     margin-top: .45rem;
   }
