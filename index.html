@@ -6269,7 +6269,7 @@ h1 {
       </div>
       <div class="contact-sheet__qr-side">
         <div class="contact-sheet__qr-box">
-          <img class="contact-sheet__qr-img" src="./assets/wechat-qr.png" alt="谭伟华微信二维码（13250291274）" width="88" height="88" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false;"/>
+          <img class="contact-sheet__qr-img" src="./assets/wechat-qr.png" alt="谭伟华微信二维码（13250291274）" role="button" tabindex="0" title="点击放大微信二维码" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false;"/>
           <div class="contact-sheet__qr-placeholder" hidden><span>微信二维码</span><small>assets/wechat-qr.png</small></div>
         </div>
         <div class="contact-sheet__actions">
@@ -6289,6 +6289,10 @@ h1 {
     </div>
     <a class="contact-sheet__resume" href="./assets/tanweihua-resume.pdf" download="谭伟华-高级视觉设计师-简历.pdf" target="_blank" rel="noopener" data-umami-event="resume-download">一键下载简历 PDF（完整版） ↓</a>
   </div>
+</dialog>
+<dialog id="qr-zoom-dialog" class="qr-zoom-dialog" aria-label="微信二维码大图">
+  <img class="qr-zoom-dialog__img" src="./assets/wechat-qr.png" alt="谭伟华微信二维码大图（13250291274）" decoding="async"/>
+  <p class="qr-zoom-dialog__hint">微信扫码添加 · 点击任意处或按 Esc 关闭</p>
 </dialog>
 <div id="portfolio-toast" class="portfolio-toast" role="status" aria-live="polite" popover="manual"></div>
 <div data-cursor-label="" class="cursor-label" aria-hidden="true">拖动</div>
@@ -11053,13 +11057,15 @@ if (document.readyState === 'loading') {
   position: fixed;
   margin: auto;
   width: min(92vw, 31rem);
+  max-height: 92dvh;
   padding: 0;
   border: 1px solid rgba(231, 225, 215, .2);
   border-radius: 1rem;
   background: #0d0d0d;
   color: var(--sand);
   box-shadow: 0 32px 96px rgba(0, 0, 0, .86);
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   z-index: 1200;
 }
 .contact-sheet::backdrop {
@@ -11173,11 +11179,11 @@ a.contact-sheet__val:is(:hover, :focus-visible) {
 }
 .contact-sheet__qr-box {
   position: relative;
-  width: 5.5rem;
-  height: 5.5rem;
-  border-radius: .55rem;
+  width: 11rem;
+  height: 11rem;
+  border-radius: .65rem;
   border: 1px solid rgba(231, 225, 215, .22);
-  background: #141414;
+  background: #ffffff;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -11189,7 +11195,11 @@ a.contact-sheet__val:is(:hover, :focus-visible) {
   height: 100%;
   object-fit: contain;
   background: #ffffff;
+  cursor: zoom-in;
   display: block;
+}
+.contact-sheet__qr-img[hidden] {
+  display: none !important;
 }
 .contact-sheet__qr-placeholder {
   width: 100%;
@@ -11197,6 +11207,7 @@ a.contact-sheet__val:is(:hover, :focus-visible) {
   padding: .35rem;
   border: 1px dashed rgba(231, 225, 215, .28);
   border-radius: inherit;
+  background: #141414;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -11208,12 +11219,19 @@ a.contact-sheet__val:is(:hover, :focus-visible) {
   color: #e7e1d78a;
   box-sizing: border-box;
 }
+.contact-sheet__qr-placeholder[hidden] {
+  display: none !important;
+}
 .contact-sheet__qr-placeholder small {
   font-size: .54rem;
   color: #e7e1d75c;
   word-break: break-all;
 }
-@media (max-width: 479px) {
+@media (max-width: 480px) {
+  .contact-sheet__qr-box {
+    width: 9rem;
+    height: 9rem;
+  }
   .contact-sheet__row--wechat {
     flex-direction: column;
     align-items: flex-start;
@@ -11222,6 +11240,49 @@ a.contact-sheet__val:is(:hover, :focus-visible) {
     width: 100%;
     justify-content: space-between;
   }
+}
+
+.qr-zoom-dialog {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  padding: 1.5rem;
+  background: transparent;
+  cursor: zoom-out;
+  box-sizing: border-box;
+  z-index: 1400;
+}
+.qr-zoom-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .85rem;
+}
+.qr-zoom-dialog::backdrop {
+  background: rgba(5, 5, 5, .86);
+  backdrop-filter: blur(10px);
+}
+.qr-zoom-dialog__img {
+  width: min(78vw, 420px);
+  height: min(78vw, 420px);
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 1rem;
+  box-shadow: 0 28px 90px rgba(0, 0, 0, .82);
+  display: block;
+}
+.qr-zoom-dialog__hint {
+  margin: 0;
+  font-size: .78rem;
+  color: rgba(231, 225, 215, .82);
+  letter-spacing: .06em;
+  text-align: center;
 }
 
 /* Global Toast Capsule Feedback */
@@ -13834,6 +13895,24 @@ a.contact-sheet__val:is(:hover, :focus-visible) {
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeContactSheet();
   });
   contactSheet?.addEventListener('close', () => lockScroll('contact', false));
+
+  /* --- 5. WeChat QR Fullscreen Zoom Lightbox (#qr-zoom-dialog) --- */
+  const qrImg = contactSheet?.querySelector('.contact-sheet__qr-img');
+  const qrZoomDialog = document.getElementById('qr-zoom-dialog');
+  const openQrZoom = () => {
+    if (!qrZoomDialog || typeof qrZoomDialog.showModal !== 'function' || qrImg?.hidden) return;
+    if (!qrZoomDialog.open) qrZoomDialog.showModal();
+  };
+  qrImg?.addEventListener('click', openQrZoom);
+  qrImg?.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      openQrZoom();
+    }
+  });
+  qrZoomDialog?.addEventListener('click', () => {
+    if (qrZoomDialog.open) qrZoomDialog.close();
+  });
 })();
 </script>
 </body></html>
