@@ -1579,7 +1579,8 @@
     const carousel = document.querySelector('[data-glass-carousel]');
     const lookbookKindEl = document.querySelector('[data-lookbook-kind]');
     const lookbookBadgeEl = document.querySelector('[data-lookbook-result]');
-    const lookbookRailTitleEl = document.querySelector('[data-lookbook-rail-title]');
+    const lookbookCaseTitleEls = [...document.querySelectorAll('[data-lookbook-case-title]')];
+    const lookbookCountEl = document.querySelector('[data-lookbook-count]');
     const lookbookCardsHost = document.querySelector('[data-lookbook-cards]');
 
     const renderLookbookRail = activeIndex => {
@@ -1595,9 +1596,9 @@
         if (c.badgeScope) lookbookBadgeEl.setAttribute('data-scope', c.badgeScope);
         else lookbookBadgeEl.removeAttribute('data-scope');
       }
-      if (lookbookRailTitleEl) {
-        lookbookRailTitleEl.textContent = `${c.title} · 关联切片`;
-      }
+      lookbookCaseTitleEls.forEach(el => {
+        el.textContent = c.title;
+      });
       if (!lookbookCardsHost) return;
 
       const idxNum = Number(activeIndex) || 0;
@@ -1606,30 +1607,67 @@
         .filter(Boolean)
         .slice(0, 3);
 
+      const attachClassifiedCard = (title, src, fallbackW, fallbackH, onClick) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'lookbook-slice-card';
+        btn.innerHTML =
+          '<div class="lookbook-slice-card__frame">' +
+          '<div class="lookbook-slice-card__viewport">' +
+          '<img alt="" loading="eager" decoding="async"/>' +
+          '<span class="lookbook-slice-card__fade" aria-hidden="true"></span>' +
+          '</div>' +
+          '<span class="lookbook-slice-card__long-badge" hidden="">长图</span>' +
+          '</div>' +
+          '<div class="lookbook-slice-card__meta">' +
+          '<span class="lookbook-slice-card__title"></span>' +
+          '<span class="lookbook-slice-card__action">查看大图 ↗</span>' +
+          '</div>';
+        const frame = btn.querySelector('.lookbook-slice-card__frame');
+        const img = btn.querySelector('img');
+        const longBadge = btn.querySelector('.lookbook-slice-card__long-badge');
+        btn.querySelector('.lookbook-slice-card__title').textContent = title;
+
+        const classifyFrame = (wHint, hHint) => {
+          const nw = img.naturalWidth || wHint || 0;
+          const nh = img.naturalHeight || hHint || 0;
+          const isLong = nw > 0 && (nh / nw) > 1.65;
+          frame.classList.toggle('is-long', isLong);
+          frame.classList.toggle('is-portrait', !isLong);
+          longBadge.hidden = !isLong;
+        };
+
+        classifyFrame(fallbackW, fallbackH);
+        img.addEventListener('load', () => classifyFrame(fallbackW, fallbackH), { once: true });
+        img.src = src;
+        if (img.complete && img.naturalWidth > 0) classifyFrame(fallbackW, fallbackH);
+
+        btn.addEventListener('click', () => onClick(btn));
+        return btn;
+      };
+
       const cards = [];
       if (c.caseStudy?.isHuajing && c.huajingSlides?.length) {
         c.huajingSlides.slice(0, 3).forEach(sl => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'lookbook-slice-card';
-          btn.innerHTML = `<div class="lookbook-slice-card__thumb"><img alt="" loading="lazy" decoding="async"/></div><div class="lookbook-slice-card__meta"><span class="lookbook-slice-card__title"></span><span class="lookbook-slice-card__cat">点击打开画境案例页</span></div><span aria-hidden="true">↗</span>`;
-          btn.querySelector('img').src = sl.src;
-          btn.querySelector('.lookbook-slice-card__title').textContent = sl.label;
-          btn.addEventListener('click', () => openCase(idxNum, btn));
-          cards.push(btn);
+          cards.push(attachClassifiedCard(sl.label, sl.src, 0, 0, btn => openCase(idxNum, btn)));
         });
       } else {
         picked.forEach(item => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'lookbook-slice-card';
-          btn.innerHTML = `<div class="lookbook-slice-card__thumb"><img alt="" loading="lazy" decoding="async"/></div><div class="lookbook-slice-card__meta"><span class="lookbook-slice-card__title"></span><span class="lookbook-slice-card__cat"></span></div><span aria-hidden="true">↗</span>`;
-          btn.querySelector('img').src = getThumbUrl(item);
-          btn.querySelector('.lookbook-slice-card__title').textContent = item.title;
-          btn.querySelector('.lookbook-slice-card__cat').textContent = `${CAT_LABELS[item.cat] || item.cat} · 查看大图`;
-          btn.addEventListener('click', () => openLightboxList(picked, picked.indexOf(item)));
-          cards.push(btn);
+          const isTallSource = Number(item.w) > 0 && (Number(item.h) / Number(item.w)) > 1.65 && Number(item.tileCount || 0) >= 1;
+          const cardSrc = isTallSource ? `./assets/full/${item.id}-0.webp` : getThumbUrl(item);
+          cards.push(
+            attachClassifiedCard(
+              item.title,
+              cardSrc,
+              Number(item.w) || 0,
+              Number(item.h) || 0,
+              () => openLightboxList(picked, picked.indexOf(item))
+            )
+          );
         });
+      }
+      if (lookbookCountEl) {
+        lookbookCountEl.textContent = `(${String(cards.length).padStart(2, '0')})`;
       }
       lookbookCardsHost.replaceChildren(...cards);
     };

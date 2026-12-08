@@ -1449,7 +1449,7 @@ async function initLiquidGlassCarousel() {
     if (!mount || !items.length || wrapper.getAttribute('data-glass-carousel') === 'canvas') return null;
 
     const captionEl = wrapper.querySelector('[data-glass-carousel-caption]');
-    const counterEl = wrapper.querySelector('[data-glass-carousel-counter]');
+    const counterEl = wrapper.querySelector('[data-glass-carousel-counter]') || document.querySelector('[data-glass-carousel-counter]');
     const total = items.length;
 
     let W = Math.max(1, mount.clientWidth), H = Math.max(1, mount.clientHeight);
@@ -2227,8 +2227,8 @@ async function initLiquidGlassCarousel() {
     const resizeObserver = new ResizeObserver(onResize);
     resizeObserver.observe(mount);
 
-    const prevButton = wrapper.querySelector('[data-carousel-prev]');
-    const nextButton = wrapper.querySelector('[data-carousel-next]');
+    const prevButton = wrapper.querySelector('[data-carousel-prev]') || document.querySelector('[data-carousel-prev]');
+    const nextButton = wrapper.querySelector('[data-carousel-next]') || document.querySelector('[data-carousel-next]');
 
     function step(delta) {
       userInteracted = true;
@@ -2508,7 +2508,7 @@ function initProjectDialog() { return () => {}; }
 /* "拖动浏览" hint: appears once, then gets out of the way. */
 function initCarouselHint() {
   const section = document.querySelector('[data-glass-carousel]');
-  const hint = section?.querySelector('[data-carousel-hint]');
+  const hint = section?.querySelector('[data-carousel-hint]') || document.querySelector('[data-carousel-hint]');
   if (!section || !hint) return;
 
   const events = eventScope();
