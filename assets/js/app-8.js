@@ -451,6 +451,7 @@
                 altImg.addEventListener('error', () => { altFailed = true; altImg?.remove(); altImg = null; }, { once: true });
                 altImg.src = altUrl;
                 media.appendChild(altImg);
+                if (altImg.complete && altImg.naturalWidth > 0) altImg.classList.add('is-loaded');
               }
             };
             card.addEventListener('pointerenter', loadAlt);

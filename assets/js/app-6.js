@@ -285,7 +285,7 @@ function initNavReveal() {
 
   const update = () => {
     frame = 0;
-    nav.style.top = reduceMotion() ? '0px' : `${Math.max(0, innerHeight - height - scrollY)}px`;
+    nav.style.top = '0px';
   };
   const schedule = () => {
     if (!frame) frame = requestAnimationFrame(update);
@@ -2782,12 +2782,16 @@ function initMotionEffects() {
       initStaggerLinkHover,
       initSequenceElementResize,
       initImageSequenceScroll,
-      initGradientWaveText,
-      initStaggerChar,
       initLineReveal,
       initContentRevealScroll
     ].map(run);
 
+    const splitTimer = setTimeout(() => {
+      if (destroyed) return;
+      [initGradientWaveText, initStaggerChar].forEach(fn => cleanups.push(run(fn)));
+      scheduleRefresh();
+    }, 180);
+    cleanups.push(() => clearTimeout(splitTimer));
     scheduleRefresh();
     return () => cleanups.reverse().forEach(cleanup => cleanup());
   });
