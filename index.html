@@ -9321,11 +9321,11 @@ a.contact-sheet__val:is(:hover, :focus-visible) {
 .lookbook-rail {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: .9rem;
   width: 100%;
   box-sizing: border-box;
-  padding: 2rem 0 2.5rem;
-  margin-top: 1.5rem;
+  padding: 1.25rem 0 1.75rem;
+  margin-top: 1rem;
   border-left: 0;
   border-top: 1px solid rgba(231, 225, 215, .1);
   background: transparent;
@@ -9352,7 +9352,7 @@ a.contact-sheet__val:is(:hover, :focus-visible) {
 .lookbook-rail__cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.1rem, 1.8vw, 1.75rem);
+  gap: clamp(.9rem, 1.4vw, 1.35rem);
   width: 100%;
 }
 .lookbook-slice-card {
@@ -9382,16 +9382,16 @@ a.contact-sheet__val:is(:hover, :focus-visible) {
 }
 .lookbook-slice-card > span[aria-hidden="true"] {
   position: absolute;
-  right: 1rem;
-  bottom: 1.05rem;
-  width: 1.85rem;
-  height: 1.85rem;
+  right: .85rem;
+  bottom: .75rem;
+  width: 1.65rem;
+  height: 1.65rem;
   border-radius: 50%;
   border: 1px solid rgba(231, 225, 215, .18);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: .88rem;
+  font-size: .82rem;
   color: #e7e1d7b8;
   transition: border-color .2s ease, color .2s ease;
 }
@@ -9401,8 +9401,8 @@ a.contact-sheet__val:is(:hover, :focus-visible) {
 }
 .lookbook-slice-card__thumb {
   width: 100%;
-  aspect-ratio: 16 / 10;
-  height: auto;
+  height: 150px;
+  aspect-ratio: auto;
   border-radius: 0;
   overflow: hidden;
   background: #080808;
@@ -9412,6 +9412,7 @@ a.contact-sheet__val:is(:hover, :focus-visible) {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   display: block;
   transition: transform .35s cubic-bezier(.16, 1, .3, 1);
 }
@@ -9421,14 +9422,14 @@ a.contact-sheet__val:is(:hover, :focus-visible) {
 .lookbook-slice-card__meta {
   display: flex;
   flex-direction: column;
-  gap: .38rem;
-  padding: 1.05rem 3.25rem 1.15rem 1.15rem;
+  gap: .22rem;
+  padding: .68rem 2.75rem .72rem .9rem;
   min-width: 0;
   flex: 1;
 }
 .lookbook-slice-card__title {
-  font-size: 1rem;
-  line-height: 1.38;
+  font-size: .92rem;
+  line-height: 1.32;
   font-weight: 500;
   color: var(--sand);
   white-space: nowrap;
@@ -9436,9 +9437,12 @@ a.contact-sheet__val:is(:hover, :focus-visible) {
   text-overflow: ellipsis;
 }
 .lookbook-slice-card__cat {
-  font-size: .8rem;
-  line-height: 1.35;
+  font-size: .76rem;
+  line-height: 1.3;
   color: #e7e1d78f;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 @keyframes lookbookIn {
   from { opacity: 0; transform: translateY(10px); }
@@ -9463,12 +9467,12 @@ a.contact-sheet__val:is(:hover, :focus-visible) {
     border-right: 0;
   }
   .lookbook-rail {
-    padding: 1.5rem var(--page-gutter, 1.5rem) 2rem;
+    padding: 1.15rem var(--page-gutter, 1.5rem) 1.6rem;
     margin-top: 0;
   }
   .lookbook-rail__cards {
     grid-template-columns: 1fr;
-    gap: 1rem;
+    gap: .85rem;
   }
 }
 

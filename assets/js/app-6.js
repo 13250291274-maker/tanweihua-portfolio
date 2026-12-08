@@ -1594,13 +1594,14 @@ async function initLiquidGlassCarousel() {
     }
     if ('IntersectionObserver' in window) {
       const reelIo = new IntersectionObserver(entries => {
+        if (disposed) { reelIo.disconnect(); return; }
         if (entries.some(e => e.isIntersecting)) {
           reelIo.disconnect();
           activateScrollReels();
         }
       }, { rootMargin: '350px 0px' });
-      reelIo.observe(carousel || document.getElementById('work') || items[0]);
-      cleanups.push(() => reelIo.disconnect());
+      const reelTarget = wrapper || document.getElementById('work') || items[0];
+      if (reelTarget) reelIo.observe(reelTarget);
     } else {
       activateScrollReels();
     }
