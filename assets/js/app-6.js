@@ -761,6 +761,7 @@ function initStaggerChar() {
   const splits = [];
 
   document.querySelectorAll('[data-stagger-char]').forEach(el => {
+    if (el.closest('#header')) return;
     const line = el.dataset.staggerChar === 'line';
     const hero = el.matches('.personal-hero-title');
     let heroPending = hero && !revealedHeroHeadings.has(el) && scrollY < innerHeight * .5;
@@ -2786,12 +2787,17 @@ function initMotionEffects() {
       initContentRevealScroll
     ].map(run);
 
-    const splitTimer = setTimeout(() => {
+    const waveTimer = setTimeout(() => {
       if (destroyed) return;
-      [initGradientWaveText, initStaggerChar].forEach(fn => cleanups.push(run(fn)));
+      cleanups.push(run(initGradientWaveText));
       scheduleRefresh();
-    }, 180);
-    cleanups.push(() => clearTimeout(splitTimer));
+    }, 400);
+    const staggerTimer = setTimeout(() => {
+      if (destroyed) return;
+      cleanups.push(run(initStaggerChar));
+      scheduleRefresh();
+    }, 750);
+    cleanups.push(() => { clearTimeout(waveTimer); clearTimeout(staggerTimer); });
     scheduleRefresh();
     return () => cleanups.reverse().forEach(cleanup => cleanup());
   });
@@ -2802,7 +2808,7 @@ function initMotionEffects() {
 }
 
 function initSmoothScroll() {
-  if (reduceMotion() || !window.LocomotiveScroll) return;
+  if (reduceMotion() || !window.LocomotiveScroll || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const events = eventScope();
   const scroll = new LocomotiveScroll({
     autoStart: false,
