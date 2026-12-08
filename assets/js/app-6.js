@@ -111,10 +111,8 @@ function initPageLoader() {
     root.classList.remove('motion-armed');
   };
 
-  if (reduceMotion() || scrollY > innerHeight * .5) {
-    finish();
-    return () => events.destroy();
-  }
+  finish();
+  return () => events.destroy();
 
   if (header) gsap.set(header, { visibility: 'visible' });
   if (portrait) gsap.set(portrait, { clipPath: 'inset(100% 0% 0% 0%)' });
@@ -2357,8 +2355,11 @@ async function initLiquidGlassCarousel() {
     const useFallback = () => {
       if (active && !disposed && !destroyed) fallback ||= window.__initFallbackCarousel();
     };
-    if (context.conditions.reduced) useFallback();
-    else (async () => {
+    let threeIo = null;
+    let threeBooted = false;
+    const bootThree = async () => {
+      if (threeBooted || !active || disposed || destroyed) return;
+      threeBooted = true;
       try {
         loading ||= import('@portfolio/three/three.module.min.js');
         THREE = await loading;
@@ -2380,9 +2381,22 @@ async function initLiquidGlassCarousel() {
         });
         scheduleRefresh();
       });
-    })();
+    };
+    if (context.conditions.reduced) useFallback();
+    else if ('IntersectionObserver' in window && wrappers[0]) {
+      threeIo = new IntersectionObserver(entries => {
+        if (entries.some(e => e.isIntersecting)) {
+          threeIo.disconnect();
+          bootThree();
+        }
+      }, { rootMargin: '400px 0px' });
+      threeIo.observe(wrappers[0]);
+    } else {
+      bootThree();
+    }
     return () => {
       active = false;
+      threeIo?.disconnect();
       instances.forEach(instance => instance.destroy());
       fallback?.();
     };

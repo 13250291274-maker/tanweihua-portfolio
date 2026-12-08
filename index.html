@@ -5113,7 +5113,7 @@ a:focus-visible { outline: 1px solid #f34213; outline-offset: 6px; }
 (function () {
   var root = document.documentElement;
   if (!window.matchMedia || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  root.className += ' motion-armed';
+  /* motion-armed disabled for instant Hero FCP/LCP */
   setTimeout(function () { root.classList.remove('motion-armed'); }, 2600);
 })();
 </script>
