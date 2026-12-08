@@ -7780,6 +7780,28 @@ html.motion-armed #nav {
   color: #0b0b0b;
 }
 .nav-pill__short { display: none; }
+/* Hero-aware top navbar quick CTA visibility (hidden at top, fade in after .hero-cta-row exits viewport) */
+.navbar .nav-pill {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-4px);
+  transition: opacity .24s cubic-bezier(.22, 1, .36, 1), transform .24s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .24s, color .2s var(--ui-ease), background-color .2s var(--ui-ease), border-color .2s var(--ui-ease);
+}
+.navbar.is-cta-visible .nav-pill {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+  transition: opacity .24s cubic-bezier(.22, 1, .36, 1), transform .24s cubic-bezier(.22, 1, .36, 1), visibility 0s linear 0s, color .2s var(--ui-ease), background-color .2s var(--ui-ease), border-color .2s var(--ui-ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  .navbar .nav-pill,
+  .navbar.is-cta-visible .nav-pill {
+    transition: none;
+    transform: none;
+  }
+}
 
 .hero-status-bar {
   display: inline-flex;

@@ -15,6 +15,28 @@
     el.textContent = AVAILABILITY_STATUS[mode];
   });
 
+  const navBar = document.getElementById('nav');
+  const heroCtaRow = document.querySelector('.hero-cta-row');
+  if (navBar && heroCtaRow) {
+    const setNavCtaVisible = show => {
+      navBar.classList.toggle('is-cta-visible', Boolean(show));
+      navBar.querySelectorAll('.nav-pill').forEach(el => {
+        el.setAttribute('aria-hidden', show ? 'false' : 'true');
+        el.tabIndex = show ? 0 : -1;
+      });
+    };
+    const initRect = heroCtaRow.getBoundingClientRect();
+    setNavCtaVisible(initRect.bottom <= 0);
+    if ('IntersectionObserver' in window) {
+      const heroCtaIo = new IntersectionObserver(entries => {
+        const entry = entries[0];
+        if (!entry) return;
+        setNavCtaVisible(!entry.isIntersecting && entry.boundingClientRect.top < 0);
+      }, { threshold: 0 });
+      heroCtaIo.observe(heroCtaRow);
+    }
+  }
+
   const toastEl = document.getElementById('portfolio-toast');
   let toastHideTimer = 0;
   let toastClearTimer = 0;
