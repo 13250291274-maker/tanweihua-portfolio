@@ -1582,31 +1582,7 @@ async function initLiquidGlassCarousel() {
     }
 
 
-    const deferredReels = [];
-    let reelsActivated = false;
-    function activateScrollReels() {
-      if (reelsActivated || disposed) return;
-      reelsActivated = true;
-      deferredReels.forEach((fn, idx) => {
-        if (idx === 0) fn();
-        else setTimeout(fn, 180 + idx * 60);
-      });
-    }
-    if ('IntersectionObserver' in window) {
-      const reelIo = new IntersectionObserver(entries => {
-        if (disposed) { reelIo.disconnect(); return; }
-        if (entries.some(e => e.isIntersecting)) {
-          reelIo.disconnect();
-          activateScrollReels();
-        }
-      }, { rootMargin: '350px 0px' });
-      const reelTarget = wrapper || document.getElementById('work') || items[0];
-      if (reelTarget) reelIo.observe(reelTarget);
-    } else {
-      activateScrollReels();
-    }
-
-    function attachScrollReel(source, item) {
+    function attachScrollReel(source, item, idx) {
       const reelKey = item.dataset.reelAsset;
       if (!reelKey || typeof window.__getPortfolioReelUrl !== 'function') return false;
       const url = window.__getPortfolioReelUrl(reelKey);
@@ -1686,8 +1662,8 @@ async function initLiquidGlassCarousel() {
         };
         img.src = url;
       };
-      if (reelsActivated) startLoad();
-      else deferredReels.push(startLoad);
+      if (idx === 0 || idx === 1 || idx === total - 1) startLoad();
+      else setTimeout(startLoad, 150 + idx * 40);
       return true;
     }
 
@@ -1769,7 +1745,7 @@ async function initLiquidGlassCarousel() {
           if (source.image.currentSrc || source.image.src) adoptImageTexture(source);
           else events.on(source.image, 'load', () => adoptImageTexture(source), { once: true });
         }
-        attachScrollReel(source, items[idx]);
+        attachScrollReel(source, items[idx], idx);
         const playerEl = items[idx]?.querySelector('[data-bunny-background-init]');
         if (playerEl) {
           events.on(playerEl, 'bunnyvideomounted', e => attachCarouselVideo(source, e.detail?.video));
